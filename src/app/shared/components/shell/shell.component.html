@@ -1,0 +1,194 @@
+<!-- Main Layout Container -->
+<div class="h-screen w-full bg-slate-50 text-slate-800 flex overflow-hidden font-sans">
+  
+  <!-- DESKTOP SIDEBAR -->
+  <aside 
+    class="hidden md:flex flex-col m-5 mr-0 rounded-[2.5rem] bg-white border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300 ease-in-out z-20 shrink-0 relative overflow-hidden"
+    [class.w-72]="!isDesktopSidebarCollapsed"
+    [class.w-24]="isDesktopSidebarCollapsed">
+    
+    <!-- Top: Logo -->
+    <div class="h-28 flex items-center px-7 shrink-0">
+      <div class="flex items-center overflow-hidden whitespace-nowrap">
+        <div class="w-10 h-10 rounded-2xl bg-white flex items-center justify-center shrink-0 shadow-lg shadow-emerald-500/30 overflow-hidden border border-emerald-100">
+          <img src="assets/images/logo.png" alt="BioZest Logo" class="w-full h-full object-cover">
+        </div>
+        <span class="ml-4 font-bold text-2xl tracking-tight text-slate-800 transition-opacity duration-300"
+              [class.opacity-0]="isDesktopSidebarCollapsed"
+              [class.w-0]="isDesktopSidebarCollapsed">BioZest</span>
+      </div>
+    </div>
+
+    <!-- Middle: Navigation Links -->
+    <nav class="flex-1 overflow-y-auto px-5 py-2 space-y-2 custom-scrollbar">
+      <a *ngFor="let link of navLinks" 
+         [routerLink]="link.path"
+         routerLinkActive="bg-emerald-500 text-white shadow-md shadow-emerald-500/20"
+         [routerLinkActiveOptions]="{exact: false}"
+         #rla="routerLinkActive"
+         class="flex items-center px-4 py-3.5 rounded-2xl transition-all duration-200 group overflow-hidden whitespace-nowrap"
+         [ngClass]="!rla.isActive ? 'text-slate-500 hover:bg-slate-50 hover:text-slate-800' : ''">
+        
+        <span class="shrink-0 transition-transform duration-200 group-hover:scale-110" 
+              [class.text-white]="rla.isActive">
+          <ng-container *ngIf="link.iconName; else injectedDesktopIcon" [ngSwitch]="link.iconName">
+            <svg *ngSwitchCase="'overview'" class="fa-nav-icon" viewBox="0 0 512 512" aria-hidden="true">
+              <path d="M0 96C0 60.7 28.7 32 64 32H192c35.3 0 64 28.7 64 64V224c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM320 96c0-35.3 28.7-64 64-64H448c35.3 0 64 28.7 64 64V224c0 35.3-28.7 64-64 64H384c-35.3 0-64-28.7-64-64V96zM0 384c0-35.3 28.7-64 64-64H192c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V384zM320 384c0-35.3 28.7-64 64-64H448c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H384c-35.3 0-64-28.7-64-64V384z"/>
+            </svg>
+            <svg *ngSwitchCase="'search'" class="fa-nav-icon" viewBox="0 0 512 512" aria-hidden="true">
+              <path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM184 120v64H120c-13.3 0-24 10.7-24 24s10.7 24 24 24h64v64c0 13.3 10.7 24 24 24s24-10.7 24-24V232h64c13.3 0 24-10.7 24-24s-10.7-24-24-24H232V120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/>
+            </svg>
+            <svg *ngSwitchCase="'dietitians'" class="fa-nav-icon" viewBox="0 0 448 512" aria-hidden="true">
+              <path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3zM312 120h-24V96c0-13.3-10.7-24-24-24s-24 10.7-24 24v24H216c-13.3 0-24 10.7-24 24s10.7 24 24 24h24v24c0 13.3 10.7 24 24 24s24-10.7 24-24V168h24c13.3 0 24-10.7 24-24s-10.7-24-24-24z"/>
+            </svg>
+            <svg *ngSwitchCase="'plans'" class="fa-nav-icon" viewBox="0 0 384 512" aria-hidden="true">
+              <path d="M192 0c-41.8 0-77.4 26.7-90.5 64H64C28.7 64 0 92.7 0 128V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V128c0-35.3-28.7-64-64-64H282.5C269.4 26.7 233.8 0 192 0zm0 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM112 224H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 96H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 96H208c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/>
+            </svg>
+            <svg *ngSwitchCase="'chat'" class="fa-nav-icon" viewBox="0 0 640 512" aria-hidden="true">
+              <path d="M208 352c114.9 0 208-78.8 208-176S322.9 0 208 0S0 78.8 0 176c0 38.6 14.7 74.3 39.6 103.4c-3.5 14.7-12.6 31.2-21.8 44.5c-4.9 7.1-9.8 13.2-13.7 17.8c-2 2.3-3.6 4.1-4.8 5.4c-.6 .6-1 1.1-1.3 1.4l-.3 .3c-4.8 4.6-6.2 11.7-3.5 17.8s8.7 9.9 15.3 9.4c25.1-2 50.3-8.2 72.6-17.4c14.9-6.1 28.7-13.4 40.9-21.4c25.7 9.5 54.4 14.8 85 14.8zM432 480c30.6 0 59.3-5.3 85-14.8c12.2 8 26 15.3 40.9 21.4c22.3 9.2 47.5 15.4 72.6 17.4c6.6 .5 12.6-3.3 15.3-9.4s1.3-13.2-3.5-17.8l-.3-.3c-.3-.3-.7-.8-1.3-1.4c-1.2-1.3-2.8-3.1-4.8-5.4c-3.9-4.6-8.8-10.7-13.7-17.8c-9.2-13.3-18.3-29.8-21.8-44.5C625.3 378.3 640 342.6 640 304c0-82.3-66.7-151.3-156.8-170.7c.5 6.1 .8 12.3 .8 18.7c0 123.7-112.7 224-252 224c-7.6 0-15.1-.3-22.5-.9C243.7 437.5 328.5 480 432 480z"/>
+            </svg>
+            <svg *ngSwitchCase="'payment'" class="fa-nav-icon" viewBox="0 0 576 512" aria-hidden="true">
+              <path d="M64 64C28.7 64 0 92.7 0 128V384c0 35.3 28.7 64 64 64H512c35.3 0 64-28.7 64-64V128c0-35.3-28.7-64-64-64H64zm64 320H64V320c35.3 0 64 28.7 64 64zM64 192V128h64c0 35.3-28.7 64-64 64zM448 384c0-35.3 28.7-64 64-64v64H448zm64-192c-35.3 0-64-28.7-64-64h64v64zM288 160a96 96 0 1 1 0 192 96 96 0 1 1 0-192z"/>
+            </svg>
+          </ng-container>
+          <ng-template #injectedDesktopIcon><span [innerHTML]="link.icon"></span></ng-template>
+        </span>
+              
+        <span class="ml-4 font-semibold text-[15px] transition-opacity duration-300"
+              [class.opacity-0]="isDesktopSidebarCollapsed"
+              [class.w-0]="isDesktopSidebarCollapsed">{{ link.label }}</span>
+      </a>
+    </nav>
+
+    <!-- Bottom: User Info & Logout -->
+    <div class="p-5 mt-auto shrink-0 overflow-hidden whitespace-nowrap">
+      <div class="rounded-3xl transition-all duration-300"
+           [ngClass]="isDesktopSidebarCollapsed ? 'p-0 bg-transparent border border-transparent' : 'p-4 bg-slate-50 border border-slate-100'">
+        <div class="flex items-center">
+          <img *ngIf="profilePhotoUrl" [src]="profilePhotoUrl"
+               class="w-10 h-10 rounded-full object-cover shrink-0 shadow-sm" alt="profile photo"/>
+          <div *ngIf="!profilePhotoUrl" class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center font-bold text-sm shrink-0 text-emerald-700">
+            {{ userInitials }}
+          </div>
+          <div class="ml-3 flex-1 transition-opacity duration-300"
+               [class.opacity-0]="isDesktopSidebarCollapsed"
+               [class.w-0]="isDesktopSidebarCollapsed">
+            <div class="text-sm font-bold text-slate-800 truncate">{{ userName }}</div>
+            <div class="text-[11px] font-bold tracking-wider uppercase text-emerald-600 truncate mt-0.5">{{ displayRole }}</div>
+          </div>
+        </div>
+        
+        <button (click)="logout()" 
+                class="flex items-center justify-center rounded-2xl text-red-500 transition-all duration-200 hover:scale-[1.02] group overflow-hidden"
+                [ngClass]="isDesktopSidebarCollapsed ? 'mt-4 w-10 h-10 p-0 bg-transparent border border-transparent shadow-none hover:bg-red-50' : 'mt-4 w-full py-2.5 bg-white border border-red-100 hover:bg-red-50 shadow-sm'">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          <span class="ml-2 font-semibold transition-opacity duration-300"
+                [class.hidden]="isDesktopSidebarCollapsed">Logout</span>
+        </button>
+      </div>
+      
+      <!-- Collapse Toggle Button -->
+      <button title="g" (click)="toggleDesktopSidebar()" class="mt-4 w-full flex items-center justify-center p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors">
+        <svg *ngIf="!isDesktopSidebarCollapsed" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+        </svg>
+        <svg *ngIf="isDesktopSidebarCollapsed" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MOBILE PROFILE MODAL -->
+  <div *ngIf="isMobileMenuOpen"
+       (click)="closeMobileMenu()"
+       class="mobile-profile-backdrop fixed inset-0 bg-slate-950/35 backdrop-blur-md z-50 md:hidden flex items-center justify-center p-5">
+    <div class="mobile-profile-modal bg-white rounded-[2rem] p-5 w-full max-w-[280px] shadow-2xl border border-slate-100" (click)="$event.stopPropagation()">
+      <div class="flex items-center gap-4 mb-5 pb-5 border-b border-slate-100">
+        <img *ngIf="profilePhotoUrl" [src]="profilePhotoUrl" class="w-14 h-14 rounded-full object-cover shadow-sm" alt="profile photo" />
+        <div *ngIf="!profilePhotoUrl" class="w-14 h-14 rounded-full bg-emerald-100 flex items-center justify-center font-bold text-xl text-emerald-700">
+          {{ userInitials }}
+        </div>
+        <div>
+          <div class="font-bold text-slate-800 text-lg">{{ userName }}</div>
+          <div class="text-xs text-emerald-600 font-bold tracking-wider uppercase mt-1">{{ displayRole }}</div>
+        </div>
+      </div>
+      <button (click)="logout()" class="w-full flex items-center justify-center gap-2 py-3 bg-red-50 hover:bg-red-100 text-red-600 rounded-2xl font-bold transition-colors active:scale-95">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+        </svg>
+        Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT AREA -->
+  <div class="flex-1 flex flex-col min-w-0 h-full relative pb-20 md:pb-0">
+    
+    <!-- Mobile Top Header -->
+    <header class="h-20 bg-white/80 backdrop-blur-xl border-b border-slate-200/60 flex items-center justify-between px-6 md:hidden shrink-0 z-40 sticky top-0">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center shadow-md shadow-emerald-500/20 shrink-0 overflow-hidden border border-emerald-100">
+          <img src="assets/images/logo.png" alt="BioZest Logo" class="w-full h-full object-cover">
+        </div>
+        <h1 class="font-bold text-xl text-slate-800 tracking-tight">{{ pageTitle }}</h1>
+      </div>
+      
+      <button (click)="toggleMobileMenu()" class="relative shrink-0 transition-transform active:scale-95">
+        <img *ngIf="profilePhotoUrl" [src]="profilePhotoUrl" class="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm ring-2 ring-slate-100" alt="profile photo" />
+        <div *ngIf="!profilePhotoUrl" class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center font-bold text-sm text-emerald-700 border-2 border-white shadow-sm ring-2 ring-emerald-50">
+          {{ userInitials }}
+        </div>
+      </button>
+    </header>
+
+    <!-- Page Content -->
+    <main class="flex-1 overflow-y-auto relative custom-scrollbar bg-slate-50">
+      <ng-content></ng-content>
+    </main>
+
+  </div>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-2xl border-t border-slate-200/60 z-50 shadow-[0_-10px_40px_rgba(0,0,0,0.04)] px-2 h-20 pb-safe flex items-center justify-around">
+    <a *ngFor="let link of navLinks" 
+       [routerLink]="link.path"
+       routerLinkActive="text-emerald-600 font-bold"
+       [routerLinkActiveOptions]="{exact: false}"
+       #rla="routerLinkActive"
+       class="flex flex-col items-center justify-center w-16 h-full text-slate-400 hover:text-slate-600 transition-colors relative group">
+       
+      <div class="relative flex items-center justify-center p-1.5 rounded-full transition-all duration-300 z-10"
+           [class.bg-emerald-50]="rla.isActive"
+           [class.text-emerald-600]="rla.isActive"
+           [class.-translate-y-1]="rla.isActive">
+        <span class="w-6 h-6 flex items-center justify-center *:w-full *:h-full">
+          <ng-container *ngIf="link.iconName; else injectedMobileIcon" [ngSwitch]="link.iconName">
+            <svg *ngSwitchCase="'overview'" class="fa-nav-icon" viewBox="0 0 512 512" aria-hidden="true"><path d="M0 96C0 60.7 28.7 32 64 32H192c35.3 0 64 28.7 64 64V224c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM320 96c0-35.3 28.7-64 64-64H448c35.3 0 64 28.7 64 64V224c0 35.3-28.7 64-64 64H384c-35.3 0-64-28.7-64-64V96zM0 384c0-35.3 28.7-64 64-64H192c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V384zM320 384c0-35.3 28.7-64 64-64H448c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H384c-35.3 0-64-28.7-64-64V384z"/></svg>
+            <svg *ngSwitchCase="'search'" class="fa-nav-icon" viewBox="0 0 512 512" aria-hidden="true"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM184 120v64H120c-13.3 0-24 10.7-24 24s10.7 24 24 24h64v64c0 13.3 10.7 24 24 24s24-10.7 24-24V232h64c13.3 0 24-10.7 24-24s-10.7-24-24-24H232V120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></svg>
+            <svg *ngSwitchCase="'dietitians'" class="fa-nav-icon" viewBox="0 0 448 512" aria-hidden="true"><path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3zM312 120h-24V96c0-13.3-10.7-24-24-24s-24 10.7-24 24v24H216c-13.3 0-24 10.7-24 24s10.7 24 24 24h24v24c0 13.3 10.7 24 24 24s24-10.7 24-24V168h24c13.3 0 24-10.7 24-24s-10.7-24-24-24z"/></svg>
+            <svg *ngSwitchCase="'plans'" class="fa-nav-icon" viewBox="0 0 384 512" aria-hidden="true"><path d="M192 0c-41.8 0-77.4 26.7-90.5 64H64C28.7 64 0 92.7 0 128V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V128c0-35.3-28.7-64-64-64H282.5C269.4 26.7 233.8 0 192 0zm0 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM112 224H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 96H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 96H208c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg>
+            <svg *ngSwitchCase="'chat'" class="fa-nav-icon" viewBox="0 0 640 512" aria-hidden="true"><path d="M208 352c114.9 0 208-78.8 208-176S322.9 0 208 0S0 78.8 0 176c0 38.6 14.7 74.3 39.6 103.4c-3.5 14.7-12.6 31.2-21.8 44.5c-4.9 7.1-9.8 13.2-13.7 17.8c-2 2.3-3.6 4.1-4.8 5.4c-.6 .6-1 1.1-1.3 1.4l-.3 .3c-4.8 4.6-6.2 11.7-3.5 17.8s8.7 9.9 15.3 9.4c25.1-2 50.3-8.2 72.6-17.4c14.9-6.1 28.7-13.4 40.9-21.4c25.7 9.5 54.4 14.8 85 14.8zM432 480c30.6 0 59.3-5.3 85-14.8c12.2 8 26 15.3 40.9 21.4c22.3 9.2 47.5 15.4 72.6 17.4c6.6 .5 12.6-3.3 15.3-9.4s1.3-13.2-3.5-17.8l-.3-.3c-.3-.3-.7-.8-1.3-1.4c-1.2-1.3-2.8-3.1-4.8-5.4c-3.9-4.6-8.8-10.7-13.7-17.8c-9.2-13.3-18.3-29.8-21.8-44.5C625.3 378.3 640 342.6 640 304c0-82.3-66.7-151.3-156.8-170.7c.5 6.1 .8 12.3 .8 18.7c0 123.7-112.7 224-252 224c-7.6 0-15.1-.3-22.5-.9C243.7 437.5 328.5 480 432 480z"/></svg>
+            <svg *ngSwitchCase="'payment'" class="fa-nav-icon" viewBox="0 0 576 512" aria-hidden="true"><path d="M64 64C28.7 64 0 92.7 0 128V384c0 35.3 28.7 64 64 64H512c35.3 0 64-28.7 64-64V128c0-35.3-28.7-64-64-64H64zm64 320H64V320c35.3 0 64 28.7 64 64zM64 192V128h64c0 35.3-28.7 64-64 64zM448 384c0-35.3 28.7-64 64-64v64H448zm64-192c-35.3 0-64-28.7-64-64h64v64zM288 160a96 96 0 1 1 0 192 96 96 0 1 1 0-192z"/></svg>
+          </ng-container>
+          <ng-template #injectedMobileIcon><span [innerHTML]="link.icon"></span></ng-template>
+        </span>
+      </div>
+      
+      <!-- Indicator Dot -->
+      <div class="absolute bottom-2 w-1.5 h-1.5 rounded-full bg-emerald-500 transition-all duration-300"
+           [class.opacity-100]="rla.isActive"
+           [class.scale-100]="rla.isActive"
+           [class.opacity-0]="!rla.isActive"
+           [class.scale-0]="!rla.isActive"></div>
+           
+      <span class="text-[10px] mt-1 transition-all duration-300 absolute -bottom-4 opacity-0 font-semibold"
+            [class.group-hover:opacity-100]="!rla.isActive"
+            [class.group-hover:bottom-2]="!rla.isActive">{{ link.mobileLabel || link.label }}</span>
+    </a>
+  </nav>
+
+</div>

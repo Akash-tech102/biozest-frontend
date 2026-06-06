@@ -1,0 +1,106 @@
+<div class="p-6 max-w-3xl mx-auto space-y-6">
+  <h2 class="text-3xl font-bold text-white tracking-tight">My Profile</h2>
+  <p class="text-white/60">Update your professional information and set your weekly consultation fee.</p>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="flex justify-center py-20">
+    <div class="w-10 h-10 border-2 border-violet-500 border-t-transparent rounded-full animate-spin"></div>
+  </div>
+
+  <ng-container *ngIf="!isLoading && profile">
+
+    <!-- Profile header -->
+    <div class="bg-[#1a1a22] rounded-2xl p-6 border border-white/5 flex items-center gap-5">
+      <img *ngIf="profile.realtimePhotoUrl"
+           [src]="profile.realtimePhotoUrl"
+           class="w-20 h-20 rounded-full object-cover border-2 border-violet-500/30" alt="photo">
+      <div *ngIf="!profile.realtimePhotoUrl"
+           class="w-20 h-20 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-600 flex items-center justify-center font-bold text-2xl text-white flex-shrink-0">
+        {{ initials }}
+      </div>
+      <div>
+        <h3 class="text-xl font-bold text-white">{{ profile.fullName }}</h3>
+        <p class="text-white/50 text-sm mt-1">{{ profile.email }}</p>
+        <span class="inline-block mt-2 px-2.5 py-1 rounded-full text-xs font-semibold"
+              [ngClass]="profile.status === 'Approved'
+                ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                : 'bg-amber-500/10 text-amber-400 border border-amber-500/20'">
+          {{ profile.status }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Editable form -->
+    <div class="bg-[#1a1a22] rounded-2xl p-6 border border-white/5 space-y-6">
+      <h3 class="text-lg font-semibold text-white">Professional Details</h3>
+
+      <!-- Specialization -->
+      <div class="space-y-2">
+        <label class="block text-sm font-medium text-white/50">Specialization</label>
+        <input [(ngModel)]="specialization"
+               type="text"
+               placeholder="e.g. Sports Nutrition, Weight Loss"
+               class="w-full bg-[#0d0d0f] border border-white/10 rounded-xl px-4 py-3 text-white text-sm outline-none focus:border-violet-500 transition-colors"/>
+      </div>
+
+      <!-- UPI ID -->
+      <div class="space-y-2">
+        <label class="block text-sm font-medium text-white/50">UPI ID</label>
+        <input [(ngModel)]="upiId"
+               type="text"
+               placeholder="e.g. yourname@upi"
+               class="w-full bg-[#0d0d0f] border border-white/10 rounded-xl px-4 py-3 text-white text-sm outline-none focus:border-violet-500 transition-colors"/>
+        <p class="text-white/30 text-xs">This is where the admin will send your consultation earnings.</p>
+      </div>
+
+      <!-- Bio -->
+      <div class="space-y-2">
+        <label class="block text-sm font-medium text-white/50">Bio</label>
+        <textarea [(ngModel)]="bio"
+                  rows="4"
+                  placeholder="Tell users about your experience, approach, and what makes you unique..."
+                  class="w-full bg-[#0d0d0f] border border-white/10 rounded-xl px-4 py-3 text-white text-sm outline-none focus:border-violet-500 transition-colors resize-none"></textarea>
+        <p class="text-white/30 text-xs">This bio appears on your public profile card that users see when browsing.</p>
+      </div>
+
+      <!-- Weekly Fee -->
+      <div class="space-y-2">
+        <label class="block text-sm font-medium text-white/50">Weekly Consultation Fee (₹)</label>
+        <div class="relative">
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-white/40 font-bold">₹</span>
+<input [ngModel]="weeklyPrice"
+       (ngModelChange)="weeklyPrice = +$event"
+       type="number"
+       min="0"
+       step="1"
+       placeholder="500"
+       class="w-full bg-[#0d0d0f] border border-white/10 rounded-xl pl-8 pr-4 py-3 text-white text-sm outline-none focus:border-violet-500 transition-colors"/>
+        </div>
+        <p class="text-white/30 text-xs">This is the amount users pay per week for your consultation. Set to 0 and users cannot subscribe.</p>
+      </div>
+
+      <!-- Preview -->
+      <div class="bg-violet-500/5 border border-violet-500/20 rounded-xl p-4 flex items-center justify-between">
+        <div>
+          <p class="text-white/50 text-xs font-medium uppercase tracking-wider">Preview on user cards</p>
+          <p class="text-white font-bold text-lg mt-1">₹{{ weeklyPrice || 0 }}<span class="text-white/40 font-normal text-sm">/week</span></p>
+        </div>
+        <div class="w-10 h-10 rounded-full bg-violet-500/20 flex items-center justify-center text-violet-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Save button -->
+      <button (click)="save()"
+              [disabled]="isSaving"
+              class="w-full py-3 bg-violet-600 hover:bg-violet-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold rounded-xl transition-colors flex items-center justify-center gap-2">
+        <div *ngIf="isSaving" class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+        <span>{{ isSaving ? 'Saving...' : 'Save Changes' }}</span>
+      </button>
+    </div>
+
+  </ng-container>
+</div>

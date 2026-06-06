@@ -1,0 +1,94 @@
+<div class="p-4 md:p-6 max-w-7xl mx-auto space-y-6">
+  <h2 class="text-3xl font-bold text-white tracking-tight">Manage Dietitians</h2>
+  <p class="text-white/60">View, block and unblock approved dietitians.</p>
+
+  <div *ngIf="isLoading" class="flex justify-center py-20">
+    <div class="w-10 h-10 border-2 border-violet-500 border-t-transparent rounded-full animate-spin"></div>
+  </div>
+
+  <div *ngIf="!isLoading && dietitians.length === 0"
+       class="bg-[#1a1a22] rounded-2xl p-12 border border-white/5 text-center">
+    <p class="text-white/50">No dietitians registered yet.</p>
+  </div>
+
+  <div *ngIf="!isLoading && dietitians.length > 0"
+       class="bg-[#1a1a22] rounded-2xl border border-white/5 overflow-x-auto custom-scrollbar">
+    <table class="min-w-full divide-y divide-white/5">
+      <thead class="bg-black/20">
+        <tr>
+          <th class="px-6 py-4 text-left text-xs font-semibold text-white/40 uppercase tracking-wider">Name</th>
+          <th class="px-6 py-4 text-left text-xs font-semibold text-white/40 uppercase tracking-wider">Email</th>
+          <th class="px-6 py-4 text-left text-xs font-semibold text-white/40 uppercase tracking-wider">Specialization</th>
+          <th class="px-6 py-4 text-left text-xs font-semibold text-white/40 uppercase tracking-wider">Status</th>
+          <th class="px-6 py-4 text-left text-xs font-semibold text-white/40 uppercase tracking-wider">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-white/5">
+        <tr *ngFor="let d of dietitians" class="hover:bg-white/5 transition-colors">
+
+          <td class="px-6 py-4 whitespace-nowrap">
+            <div class="flex items-center gap-3">
+              <img [src]="d.realtimePhotoUrl || 'https://i.pravatar.cc/150?u=' + d.id"
+                   class="w-9 h-9 rounded-full object-cover border border-white/10" alt="photo">
+              <span class="text-sm font-medium text-white">{{ d.fullName }}</span>
+            </div>
+          </td>
+
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-white/60">{{ d.email }}</td>
+
+          <td class="px-6 py-4 whitespace-nowrap">
+            <span class="px-2.5 py-1 rounded-full text-xs bg-violet-500/10 text-violet-400 border border-violet-500/20">
+              {{ d.specialization }}
+            </span>
+          </td>
+
+          <td class="px-6 py-4 whitespace-nowrap">
+            <div>
+              <span *ngIf="!d.isBlocked"
+                    class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                Active
+              </span>
+              <span *ngIf="d.isBlocked"
+                    class="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-500/10 text-red-400 border border-red-500/20">
+                Blocked
+              </span>
+              <div *ngIf="d.isBlocked && d.blockReason" class="text-xs text-white/30 mt-1">
+                {{ d.blockReason }}
+              </div>
+            </div>
+          </td>
+
+          <td class="px-6 py-4 whitespace-nowrap">
+            <button *ngIf="d.isBlocked"
+                    (click)="unblock(d)"
+                    class="px-4 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 text-xs font-semibold border border-emerald-500/20 transition-colors">
+              Unblock
+            </button>
+
+            <button *ngIf="!d.isBlocked && blockingId !== d.id"
+                    (click)="startBlock(d.id)"
+                    class="px-4 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-semibold border border-red-500/20 transition-colors">
+              Block
+            </button>
+
+            <div *ngIf="!d.isBlocked && blockingId === d.id"
+                 class="flex items-center gap-2">
+              <input [(ngModel)]="blockReasonInput[d.id]"
+                     placeholder="Reason..."
+                     class="bg-[#0d0d0f] border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white outline-none focus:border-red-500 w-36"/>
+              <button (click)="block(d)"
+                      class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs rounded-lg font-semibold transition-colors">
+                Confirm
+              </button>
+              <button (click)="cancelBlock()"
+                      class="px-3 py-1.5 bg-white/5 hover:bg-white/10 text-white text-xs rounded-lg transition-colors">
+                Cancel
+              </button>
+            </div>
+          </td>
+
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
